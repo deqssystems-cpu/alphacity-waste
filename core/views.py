@@ -1,5 +1,5 @@
 import csv
-from datetime import date
+from datetime import date, datetime
 from django.http import HttpResponse
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q, Sum
@@ -101,8 +101,7 @@ def bin_add(request, pk):
 
 @login_required
 def payments(request):
-    month = request.GET.get("month") or date.today().strftime("%Y-%m")
-    y, m = map(int, month.split("-"))
+    month, y, m = _ym(request)
     first = date(y, m, 1)
     paid = Payment.objects.filter(month=first).select_related("client")
     unpaid = Client.objects.filter(active=True).exclude(id__in=paid.values_list("client_id", flat=True))
@@ -121,9 +120,12 @@ def enquiry_toggle(request, pk):
 
 
 def _ym(request):
-    m = request.GET.get("month") or date.today().strftime("%Y-%m")
-    y, mo = map(int, m.split("-"))
-    return m, y, mo
+    """Month from ?month=YYYY-MM. A missing or badly typed value means this month."""
+    try:
+        d = datetime.strptime(request.GET.get("month", ""), "%Y-%m")
+    except ValueError:
+        d = date.today()
+    return f"{d.year:04d}-{d.month:02d}", d.year, d.month
 
 @login_required
 def expenses(request):
