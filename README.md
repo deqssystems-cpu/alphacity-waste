@@ -5,6 +5,7 @@ Tel +254 795 624 278 · alphacitywaste@gmail.com · Built by Deqs Systems (www.d
 ## Run
     python -m venv venv && source venv/bin/activate     # Windows: venv\Scripts\activate
     pip install -r requirements.txt
+    python manage.py makemigrations core
     python manage.py migrate
     python manage.py createsuperuser
     python manage.py runserver

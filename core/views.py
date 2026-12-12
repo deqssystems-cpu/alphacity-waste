@@ -1,5 +1,5 @@
 import csv
-from datetime import date, datetime
+from datetime import date
 from django.http import HttpResponse
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q, Sum
@@ -65,11 +65,7 @@ def client_edit(request, pk=None):
     return render(request, "core/client_form.html", {"form": form, "obj": obj})
 
 def _detail_ctx(c, **extra):
-    payments = list(c.payments.all())
-    for p in payments:
-        p.message = (f"Hello {c.name}, we have received KES {p.amount:,.2f} for {p.month:%B %Y}. "
-                     f"Receipt #{p.pk}. Thank you. Alphacity Waste Management")
-    return {"c": c, "payments": payments, "bins": c.bins.all(), **extra}
+    return {"c": c, "payments": c.payments.all(), "bins": c.bins.all(), **extra}
 
 @login_required
 def client_detail(request, pk):
@@ -105,16 +101,11 @@ def bin_add(request, pk):
 
 @login_required
 def payments(request):
-    month, y, m = _ym(request)
+    month = request.GET.get("month") or date.today().strftime("%Y-%m")
+    y, m = map(int, month.split("-"))
     first = date(y, m, 1)
     paid = Payment.objects.filter(month=first).select_related("client")
     unpaid = Client.objects.filter(active=True).exclude(id__in=paid.values_list("client_id", flat=True))
-    label = first.strftime("%B %Y")
-    unpaid = list(unpaid)
-    for c in unpaid:
-        c.reminder = (f"Hello {c.name}, this is Alphacity Waste Management. Your {label} "
-                      f"collection fee of KES {c.monthly_fee:,.0f} is not yet recorded. "
-                      "If you have already paid, please send us the M-Pesa code. Thank you.")
     ctx = {"paid": paid, "unpaid": unpaid, "month": month, "total": paid.aggregate(s=Sum("amount"))["s"] or 0}
     return render(request, "core/payments.html", ctx)
 
@@ -130,12 +121,9 @@ def enquiry_toggle(request, pk):
 
 
 def _ym(request):
-    """Month from ?month=YYYY-MM. A missing or badly typed value means this month."""
-    try:
-        d = datetime.strptime(request.GET.get("month", ""), "%Y-%m")
-    except ValueError:
-        d = date.today()
-    return f"{d.year:04d}-{d.month:02d}", d.year, d.month
+    m = request.GET.get("month") or date.today().strftime("%Y-%m")
+    y, mo = map(int, m.split("-"))
+    return m, y, mo
 
 @login_required
 def expenses(request):
