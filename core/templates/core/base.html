@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Alphacity Waste Collection{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+</head>
+<body class="min-h-screen flex flex-col bg-gray-50 text-gray-800"
+      hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+
+  <nav class="bg-green-700 text-white">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center gap-x-5 gap-y-1">
+      <a href="/" class="font-bold text-lg">&#9851; Alphacity Waste</a>
+      {% if user.is_authenticated %}
+        {% if user.is_ops %}
+          <a href="{% url 'collections' %}" class="hover:underline">Collections</a>
+          <a href="{% url 'client_register' %}" class="hover:underline">Register client</a>
+          {% if user.role == "ADMIN" %}<a href="{% url 'staff_create' %}" class="hover:underline">Staff</a>{% endif %}
+        {% else %}
+          <a href="{% url 'portal_home' %}" class="hover:underline">Home</a>
+          <a href="{% url 'portal_history' %}" class="hover:underline">History</a>
+        {% endif %}
+        <form method="post" action="{% url 'logout' %}" class="ml-auto">{% csrf_token %}
+          <button class="hover:underline">Logout ({{ user.username }})</button></form>
+      {% else %}
+        <a href="{% url 'login' %}" class="ml-auto bg-white text-green-700 px-3 py-1 rounded-lg font-medium">Login</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">{% block content %}{% endblock %}</main>
+
+  {% if user.is_authenticated and not user.is_ops %}
+  <a href="https://wa.me/254795624278" target="_blank" rel="noopener"
+     class="fixed bottom-16 right-4 bg-green-500 hover:bg-green-600 text-white rounded-full shadow-lg px-4 py-3 font-medium">
+     &#128172; Chat on WhatsApp</a>
+  {% endif %}
+
+  <footer class="bg-gray-800 text-gray-300 text-sm text-center py-3">
+    Built by <a href="https://deqssystems.app" class="underline text-green-300">DEQS Systems</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,115 @@
+{% extends "core/base.html" %}
+{% block title %}Alphacity Waste Collection | Oyugis Town{% endblock %}
+{% block content %}
+
+<!-- HERO -->
+<section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-green-800 via-green-700 to-emerald-500 text-white px-6 py-14 sm:px-12 sm:py-20">
+  <div class="absolute -top-20 -right-20 h-72 w-72 rounded-full bg-white/10 blur-2xl"></div>
+  <div class="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-emerald-300/20 blur-3xl"></div>
+
+  <div class="relative max-w-2xl">
+    <span class="inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur px-4 py-1.5 text-xs sm:text-sm font-semibold ring-1 ring-white/30">
+      <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 111.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" clip-rule="evenodd"/></svg>
+      Licensed by the County Government of Homa Bay
+    </span>
+
+    <h1 class="mt-6 text-4xl sm:text-6xl font-extrabold leading-tight tracking-tight">
+      A cleaner Oyugis Town,<br class="hidden sm:block"> one pickup at a time.
+    </h1>
+    <p class="mt-5 text-lg text-green-50/90">
+      Reliable, eco-friendly garbage collection for homes and businesses across Oyugis.
+      Track your pickups and payments online, and reach us instantly on WhatsApp.
+    </p>
+
+    <div class="mt-8 flex flex-col sm:flex-row gap-3">
+      <a href="https://wa.me/254795624278" target="_blank" rel="noopener"
+         class="inline-flex items-center justify-center gap-2 rounded-xl bg-white text-green-800 px-6 py-3 font-semibold shadow-lg hover:bg-green-50 transition">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5M21 12a9 9 0 01-13.4 7.8L3 21l1.3-4.4A9 9 0 1121 12z"/></svg>
+        Chat on WhatsApp
+      </a>
+      {% if user.is_authenticated %}
+        <a href="{% if user.is_ops %}{% url 'collections' %}{% else %}{% url 'portal_home' %}{% endif %}"
+           class="inline-flex items-center justify-center rounded-xl bg-green-900/40 ring-1 ring-white/40 px-6 py-3 font-semibold hover:bg-green-900/60 transition">
+          Go to my dashboard &rarr;</a>
+      {% else %}
+        <a href="{% url 'login' %}"
+           class="inline-flex items-center justify-center rounded-xl bg-green-900/40 ring-1 ring-white/40 px-6 py-3 font-semibold hover:bg-green-900/60 transition">
+          Client login &rarr;</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE SERVE -->
+<section class="mt-14">
+  <h2 class="text-2xl sm:text-3xl font-bold text-green-900 text-center">Service built around you</h2>
+  <p class="mt-2 text-center text-gray-600">Whether it is a home or a busy shop, we have a plan that fits.</p>
+
+  <div class="mt-8 grid gap-5 sm:grid-cols-2">
+    <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-100 hover:shadow-md transition">
+      <div class="h-12 w-12 rounded-xl bg-green-100 text-green-700 flex items-center justify-center">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>
+      </div>
+      <h3 class="mt-4 text-lg font-semibold">Households</h3>
+      <p class="mt-1 text-gray-600">Regular, dependable collection from your estate or plot, so your compound stays clean and healthy.</p>
+    </div>
+    <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-100 hover:shadow-md transition">
+      <div class="h-12 w-12 rounded-xl bg-green-100 text-green-700 flex items-center justify-center">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9l1-5h16l1 5M3 9h18M3 9v11h18V9M9 20v-6h6v6"/></svg>
+      </div>
+      <h3 class="mt-4 text-lg font-semibold">Businesses</h3>
+      <p class="mt-1 text-gray-600">Custom contracts for shops, hotels, offices and market stalls, with a schedule matched to your trading hours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="mt-16 rounded-3xl bg-green-50 px-6 py-12 sm:px-12">
+  <h2 class="text-2xl sm:text-3xl font-bold text-green-900 text-center">How it works</h2>
+  <div class="mt-8 grid gap-8 sm:grid-cols-3">
+    <div class="text-center">
+      <div class="mx-auto h-12 w-12 rounded-full bg-green-600 text-white text-lg font-bold flex items-center justify-center">1</div>
+      <h3 class="mt-4 font-semibold">Sign up</h3>
+      <p class="mt-1 text-sm text-gray-600">Call or WhatsApp us. We register you and agree on your plan.</p>
+    </div>
+    <div class="text-center">
+      <div class="mx-auto h-12 w-12 rounded-full bg-green-600 text-white text-lg font-bold flex items-center justify-center">2</div>
+      <h3 class="mt-4 font-semibold">We collect</h3>
+      <p class="mt-1 text-sm text-gray-600">Our crew visits on your scheduled day and confirms each pickup.</p>
+    </div>
+    <div class="text-center">
+      <div class="mx-auto h-12 w-12 rounded-full bg-green-600 text-white text-lg font-bold flex items-center justify-center">3</div>
+      <h3 class="mt-4 font-semibold">You stay informed</h3>
+      <p class="mt-1 text-sm text-gray-600">Check pickups and M-Pesa payments in your portal, and report a miss in seconds.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AREAS -->
+<section class="mt-16 text-center">
+  <h2 class="text-2xl sm:text-3xl font-bold text-green-900">Areas we cover</h2>
+  <div class="mt-6 flex flex-wrap justify-center gap-3">
+    <span class="rounded-full bg-white px-5 py-2 text-sm font-medium text-green-800 ring-1 ring-green-200 shadow-sm">Town Centre</span>
+    <span class="rounded-full bg-white px-5 py-2 text-sm font-medium text-green-800 ring-1 ring-green-200 shadow-sm">Oyugis Market area</span>
+    <span class="rounded-full bg-white px-5 py-2 text-sm font-medium text-green-800 ring-1 ring-green-200 shadow-sm">Sikri</span>
+    <span class="rounded-full bg-white px-5 py-2 text-sm font-medium text-green-800 ring-1 ring-green-200 shadow-sm">Wire</span>
+    <span class="rounded-full bg-white px-5 py-2 text-sm font-medium text-green-800 ring-1 ring-green-200 shadow-sm">Highway Zone</span>
+  </div>
+  <p class="mt-4 text-sm text-gray-500">Not on the list? Message us and we will let you know if we can reach you.</p>
+</section>
+
+<!-- CONTACT CTA -->
+<section class="mt-16 mb-4 rounded-3xl bg-gray-900 text-white px-6 py-12 sm:px-12 text-center">
+  <h2 class="text-2xl sm:text-3xl font-bold">Ready for a cleaner compound?</h2>
+  <p class="mt-2 text-gray-300">Talk to us today. We usually reply on WhatsApp the fastest.</p>
+  <div class="mt-8 grid gap-4 sm:grid-cols-3 max-w-3xl mx-auto text-sm">
+    <a href="tel:+254795624278" class="rounded-xl bg-white/10 hover:bg-white/20 px-4 py-4 transition">
+      <div class="text-gray-400">Call</div><div class="mt-1 font-semibold">+254 795 624 278</div></a>
+    <a href="https://wa.me/254795624278" target="_blank" rel="noopener" class="rounded-xl bg-green-600 hover:bg-green-500 px-4 py-4 transition">
+      <div class="text-green-100">WhatsApp</div><div class="mt-1 font-semibold">Start a chat</div></a>
+    <a href="mailto:alpacitywaste@gmail.com" class="rounded-xl bg-white/10 hover:bg-white/20 px-4 py-4 transition">
+      <div class="text-gray-400">Email</div><div class="mt-1 font-semibold break-all">alpacitywaste@gmail.com</div></a>
+  </div>
+</section>
+
+{% endblock %}

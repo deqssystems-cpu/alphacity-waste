@@ -1,0 +1,8 @@
+<ul class="space-y-3">
+  {% for log in logs %}
+  <li class="border-l-4 pl-3 {% if log.status == 'COLLECTED' %}border-green-500{% else %}border-amber-400{% endif %}">
+    <b>{{ log.scheduled_date|date:"D, j M Y" }}</b> &middot; {{ log.get_status_display }}
+    {% if log.collected_by %}<div class="text-sm text-gray-500">Verified by {{ log.collected_by.get_full_name|default:log.collected_by.username }} at {{ log.collected_at|date:"H:i" }}</div>{% endif %}
+  </li>
+  {% empty %}<li class="text-gray-500">No collections recorded yet.</li>{% endfor %}
+</ul>

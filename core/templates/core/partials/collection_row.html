@@ -1,0 +1,13 @@
+<tr id="log-{{ log.pk }}" class="border-t">
+  <td class="p-3 font-medium">{{ log.client }}<div class="text-gray-500 font-normal">{{ log.client.phone_number }}</div></td>
+  <td class="p-3">{{ log.client.get_estate_zone_display }}</td>
+  <td class="p-3">{{ log.client.specific_location_description|truncatechars:60 }}</td>
+  <td class="p-3">
+    <button hx-post="{% url 'toggle_collection' log.pk %}"
+            hx-target="#log-{{ log.pk }}" hx-swap="outerHTML"
+            class="px-3 py-1 rounded-full text-white
+                   {% if log.status == 'COLLECTED' %}bg-green-600{% else %}bg-amber-500{% endif %}">
+      {{ log.get_status_display }}
+    </button>
+  </td>
+</tr>

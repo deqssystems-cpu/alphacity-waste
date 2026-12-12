@@ -1,0 +1,15 @@
+{% extends "core/base.html" %}
+{% block content %}
+<form method="post" class="max-w-lg mx-auto bg-white rounded-xl shadow p-6 space-y-3">
+  {% csrf_token %}
+  <h2 class="text-xl font-bold text-green-800">Register client</h2>
+  {% for field in form %}
+    <div>
+      <label class="text-sm font-medium">{{ field.label }}</label>
+      {{ field }}
+      <p class="text-red-600 text-sm">{{ field.errors|join:", " }}</p>
+    </div>
+  {% endfor %}
+  <button class="w-full bg-green-600 text-white py-2 rounded-lg font-semibold">Save client</button>
+</form>
+{% endblock %}

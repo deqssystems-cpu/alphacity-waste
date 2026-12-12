@@ -1,0 +1,10 @@
+{% extends "core/base.html" %}
+{% block content %}
+<div class="flex gap-2 mb-4" id="tabs">
+  <button hx-get="{% url 'tab_collections' %}" hx-target="#tab-content" hx-trigger="click, load"
+          class="px-4 py-2 rounded-lg bg-green-600 text-white">Collection history</button>
+  <button hx-get="{% url 'tab_payments' %}" hx-target="#tab-content"
+          class="px-4 py-2 rounded-lg bg-white border">Financial statements</button>
+</div>
+<div id="tab-content" class="bg-white rounded-xl shadow p-4">Loading&hellip;</div>
+{% endblock %}

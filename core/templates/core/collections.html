@@ -1,0 +1,26 @@
+{% extends "core/base.html" %}
+{% block content %}
+<div class="flex flex-wrap items-end gap-3 mb-4">
+  <form method="get" class="flex items-end gap-2">
+    <input type="date" name="date" value="{{ day }}" class="rounded-lg border px-3 py-2">
+    <button class="bg-gray-700 text-white px-3 py-2 rounded-lg">View</button>
+  </form>
+  <form method="post" action="{% url 'generate_schedule' %}">{% csrf_token %}
+    <input type="hidden" name="date" value="{{ day }}">
+    <button class="bg-green-600 text-white px-3 py-2 rounded-lg">Generate schedule</button>
+  </form>
+</div>
+
+<div class="bg-white rounded-xl shadow overflow-x-auto">
+  <table class="w-full text-sm">
+    <thead class="bg-green-50 text-left"><tr>
+      <th class="p-3">Client</th><th class="p-3">Zone</th><th class="p-3">Location</th><th class="p-3">Status</th>
+    </tr></thead>
+    <tbody>
+      {% for log in logs %}{% include "core/partials/collection_row.html" %}
+      {% empty %}<tr><td colspan="4" class="p-4 text-gray-500">No collections for this date. Click "Generate schedule".</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
