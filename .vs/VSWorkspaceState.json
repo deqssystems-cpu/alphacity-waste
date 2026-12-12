@@ -1,0 +1,13 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\config",
+    "\\core",
+    "\\core\\migrations",
+    "\\core\\templates",
+    "\\core\\templates\\core\\partials",
+    "\\static"
+  ],
+  "SelectedNode": "\\static",
+  "PreviewInSolutionExplorer": false
+}
