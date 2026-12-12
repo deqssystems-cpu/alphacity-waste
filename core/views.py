@@ -65,7 +65,11 @@ def client_edit(request, pk=None):
     return render(request, "core/client_form.html", {"form": form, "obj": obj})
 
 def _detail_ctx(c, **extra):
-    return {"c": c, "payments": c.payments.all(), "bins": c.bins.all(), **extra}
+    payments = list(c.payments.all())
+    for p in payments:
+        p.message = (f"Hello {c.name}, we have received KES {p.amount:,.2f} for {p.month:%B %Y}. "
+                     f"Receipt #{p.pk}. Thank you. Alphacity Waste Management")
+    return {"c": c, "payments": payments, "bins": c.bins.all(), **extra}
 
 @login_required
 def client_detail(request, pk):
@@ -105,6 +109,12 @@ def payments(request):
     first = date(y, m, 1)
     paid = Payment.objects.filter(month=first).select_related("client")
     unpaid = Client.objects.filter(active=True).exclude(id__in=paid.values_list("client_id", flat=True))
+    label = first.strftime("%B %Y")
+    unpaid = list(unpaid)
+    for c in unpaid:
+        c.reminder = (f"Hello {c.name}, this is Alphacity Waste Management. Your {label} "
+                      f"collection fee of KES {c.monthly_fee:,.0f} is not yet recorded. "
+                      "If you have already paid, please send us the M-Pesa code. Thank you.")
     ctx = {"paid": paid, "unpaid": unpaid, "month": month, "total": paid.aggregate(s=Sum("amount"))["s"] or 0}
     return render(request, "core/payments.html", ctx)
 

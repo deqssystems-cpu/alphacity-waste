@@ -37,6 +37,16 @@ class Client(models.Model):
         """Positive = client owes; negative = paid in advance."""
         return self.months_billed * self.monthly_fee - self.total_paid
 
+    @property
+    def wa_phone(self):
+        """Phone as WhatsApp needs it (2547XXXXXXXX), or "" if it is not a Kenyan mobile."""
+        d = "".join(ch for ch in self.phone if ch.isdigit())
+        if len(d) == 10 and d.startswith("0"):
+            d = "254" + d[1:]
+        elif len(d) == 9:
+            d = "254" + d
+        return d if len(d) == 12 and d.startswith(("2547", "2541")) else ""
+
     def paid_this_month(self):
         t = date.today().replace(day=1)
         return self.payments.filter(month=t).exists()
