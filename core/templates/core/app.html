@@ -5,4 +5,5 @@
 <a href="{% url 'payments' %}">Monthly payments</a><a href="{% url 'expenses' %}">Expenses</a><a href="{% url 'reports' %}">Reports</a><a href="{% url 'enquiries' %}">Enquiries</a>
 <a href="{% url 'admin:index' %}">Advanced admin</a></nav>
 <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link">Log out ({{ request.user.username }})</button></form></aside>
-<main>{% block content %}{% endblock %}</main></div>{% endblock %}
+<main>{% block content %}{% endblock %}</main></div>
+<script>document.querySelectorAll('aside nav a').forEach(a=>{if(location.pathname.startsWith(a.pathname))a.setAttribute('aria-current','page')})</script>{% endblock %}
